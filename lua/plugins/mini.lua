@@ -31,6 +31,7 @@ return {
         },
       })
 
+      require("mini.completion").setup()
     end,
   },
 }

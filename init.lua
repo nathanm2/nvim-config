@@ -35,7 +35,6 @@ vim.api.nvim_create_autocmd({"ColorScheme"}, {
   pattern = {"peachpuff"},
   group = colorscheme_augroup,
   callback = function(ev)
-    vim.print("Fixing peachpuff")
     vim.api.nvim_set_hl(0, 'DiagnosticInfo', { fg = 'DarkBlue' })
     vim.api.nvim_set_hl(0, 'DiagnosticHint', { fg = 'SlateBlue'})
     vim.api.nvim_set_hl(0, 'DiagnosticOk', { fg = 'DarkGreen' })
@@ -43,7 +42,7 @@ vim.api.nvim_create_autocmd({"ColorScheme"}, {
   end
 })
 
-vim.cmd.colorscheme("peachpuff")
+-- vim.cmd.colorscheme("peachpuff")
 
 -- Add descriptions to vimrc-common mappings:
 
@@ -63,3 +62,25 @@ vim.keymap.set("n", "<Leader>fw", "<cmd>call TrimTrailingWhitespace()<cr>",
 
 -- Note: Lazy.nvim is configured to load everything under the 'lua/plugins' directory.
 require("site.lazy")
+
+----- LSP Configuration -----
+vim.lsp.config('clangd', {
+
+  -- Command and arguments to start the server:
+  cmd = { 'clangd' },
+
+  -- Filetypes to automatically attach to.
+  filetypes = { 'c', 'cpp' },
+})
+vim.lsp.enable('clangd')
+
+vim.lsp.config('rust-analyzer', {
+
+  -- Command and arguments to start the server:
+  cmd = { 'rust-analyzer' },
+
+  -- Filetypes to automatically attach to.
+  filetypes = { 'rust' },
+})
+
+vim.lsp.enable('rust-analyzer')
